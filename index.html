@@ -25,6 +25,7 @@
     .logo { width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#e7c879,#b53a47 58%,#286541);box-shadow:0 8px 30px #b33a4744 }
     .auth-brand h1 { font-size:19px;margin:0 }.auth-brand p { color:var(--muted);font-size:12px;margin:2px 0 0 }
     .auth-card h2 { font-size:22px;margin:0 0 6px }.auth-note { color:var(--muted);font-size:13px;margin:0 0 18px }
+    .auth-options { display:grid;gap:8px;margin-top:18px }
     .field-label { display:block;font-size:13px;color:#d9d9e3;margin:14px 0 6px }
     .auth-input { width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0d0e14;color:var(--text);font:inherit;outline:none }
     .auth-input:focus { border-color:var(--accent) }
@@ -47,7 +48,7 @@
     .section-title { display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px }
     .section-title h2 { font-size:17px }.section-title button { border:0;background:none;color:var(--muted);font-size:13px }
     .quick { display:grid;grid-template-columns:1fr 1fr;gap:10px }.quick button { height:86px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:white;padding:14px }.quick button b { display:block;font-size:15px }.quick button span { color:var(--muted);font-size:12px }.quick .icon { float:right;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff10 }
-    .beats { display:grid;gap:9px }.beat { display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--panel) }.cover { width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));font-size:18px }.beat b { display:block;font-size:14px }.beat p { color:var(--muted);font-size:12px }.play { width:36px;height:36px;border-radius:50%;border:0;background:white;color:#111;display:grid;place-items:center }.play.active { background:var(--accent);color:white }
+    .beats { display:grid;gap:9px }.beat { display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--panel) }.cover { width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));font-size:18px }.beat b { display:block;font-size:14px }.beat p { color:var(--muted);font-size:12px }.play { width:36px;height:36px;border-radius:50%;border:0;background:white;color:#111;display:grid;place-items:center }.play.active { background:var(--accent);color:white }.beat-audio { grid-column:1/-1;width:100%;height:38px }
     .view { display:none }.view.active { display:block }
     .editor-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:12px }.editor-head h2 { font-size:20px }.save { border:0;border-radius:10px;padding:9px 12px;background:var(--accent);color:white;font-weight:700 }
     textarea { width:100%;height:390px;resize:none;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:16px;font:16px/1.7 Georgia,serif;outline:none } textarea:focus { border-color:var(--accent) }
@@ -55,7 +56,7 @@
     .rymes { display:grid;grid-template-columns:repeat(2,1fr);gap:8px }.rymes button { border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--text);text-align:left }.rymes button b { display:block }.rymes button span { color:var(--muted);font-size:12px }
     .draft-tools { display:flex;gap:8px;margin-bottom:10px }.draft-tools input { min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit }.draft-tools button,.draft-delete { border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:var(--card);color:var(--text) }
     .draft-card { display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel) }.draft-open { min-width:0;text-align:left;border:0;background:none;color:var(--text);padding:0 }.draft-open b,.draft-open span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }.draft-open span { color:var(--muted);font-size:12px;margin-top:3px }
-    .music-card { margin-top:16px;padding:16px;border:1px solid #c9b36b55;border-radius:18px;background:linear-gradient(145deg,#17231b,#1a1b18) }.music-card h3 { font-size:16px }.music-card p { margin:5px 0 12px;color:var(--muted);font-size:12px }.music-card input { width:100%;color:var(--muted);font:inherit;font-size:13px }.music-card audio { width:100%;height:38px;margin-top:10px }
+    .music-card { margin-top:16px;padding:16px;border:1px solid #c9b36b55;border-radius:18px;background:linear-gradient(145deg,#17231b,#1a1b18) }.music-card h3 { font-size:16px }.music-card p { margin:5px 0 12px;color:var(--muted);font-size:12px }.music-controls { display:grid;gap:8px }.music-controls button { margin:0 }.music-card input { width:100%;color:var(--muted);font:inherit;font-size:13px }.music-card audio { width:100%;height:38px;margin-top:10px }
     .bottom { position:fixed;z-index:5;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);height:76px;padding:8px 8px 12px;border-top:1px solid var(--line);background:#0d120ee8;backdrop-filter:blur(16px) }.nav { border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px }.nav i { font-style:normal;font-size:20px }.nav.active { color:var(--gold) }
     .toast { position:fixed;z-index:10;left:50%;bottom:86px;transform:translate(-50%,20px);background:white;color:#111;border-radius:12px;padding:11px 16px;font-weight:700;opacity:0;transition:.25s;pointer-events:none }.toast.show { opacity:1;transform:translate(-50%,0) }
     .creator { padding:18px 12px 10px;text-align:center;color:var(--muted);font-size:12px }.creator a { color:var(--gold);text-decoration:none;font-weight:700 }
@@ -65,7 +66,15 @@
   <main id="authGate">
     <section class="auth-card">
       <header class="auth-brand"><div class="logo">M</div><div><h1>Mirfa Music</h1><p>Твоя рэп-студия</p></div></header>
-      <div id="authForm">
+      <div id="authChoice">
+        <h2>Выбери способ входа</h2>
+        <p class="auth-note">Можно войти через Telegram или по электронной почте.</p>
+        <div class="auth-options">
+          <button class="primary" id="telegramLogin" type="button">Войти через Telegram</button>
+          <button class="secondary" id="emailLogin" type="button">Войти по почте</button>
+        </div>
+      </div>
+      <div id="authForm" hidden>
         <h2 id="authTitle">Создать аккаунт</h2>
         <p class="auth-note" id="authNote">Подтверди почту по ссылке из письма или введи код, если он придёт, затем придумай пароль.</p>
         <label class="field-label" for="authEmail">Электронная почта</label>
@@ -94,6 +103,7 @@
         <input class="auth-input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Повтори пароль">
         <button class="primary" id="savePassword" type="button">Сохранить пароль и открыть приложение</button>
       </div>
+      <button class="secondary" id="backToAuthChoices" type="button" hidden>← Другой способ входа</button>
       <div id="authMessage" role="status" aria-live="polite"></div>
     </section>
   </main>
@@ -105,15 +115,16 @@
       <div class="quick"><button onclick="openView('textView')"><span class="icon">✍️</span><b>Тексты</b><span>Редактор и заметки</span></button><button onclick="openView('beatsView')"><span class="icon">🎧</span><b>Биты</b><span>Каталог треков</span></button></div>
       <section class="music-card" aria-labelledby="localMusicTitle">
         <h3 id="localMusicTitle">🎄 Твоя музыка</h3>
-        <p id="musicStatus">Выбери аудиофайл с устройства. Он не загружается на сайт.</p>
-        <input id="musicFile" type="file" accept="audio/*" aria-label="Выбрать аудиофайл с устройства">
-        <audio id="localPlayer" controls preload="none" hidden></audio>
+        <p id="musicStatus">Музыка выключена. Выбери файл с устройства; включение — только вручную.</p>
+        <div class="music-controls">
+          <button class="secondary" id="musicToggle" type="button" disabled>▶ Включить музыку</button>
+          <input id="musicFile" type="file" accept="audio/*" aria-label="Выбрать аудиофайл с устройства">
+        </div>
+        <audio id="localPlayer" preload="none" hidden></audio>
       </section>
-      <div class="section-title"><h2>Популярные биты</h2><button onclick="openView('beatsView')">Все биты</button></div>
+      <div class="section-title"><h2>Твой бит</h2><button onclick="openView('beatsView')">Каталог</button></div>
       <div class="beats">
-        <article class="beat" style="--c1:#ff8f70;--c2:#8d43c7"><div class="cover">MF</div><div><b>Midnight Flow</b><p>Dark • 92 BPM</p></div><button class="play" onclick="playBeat(this,'Midnight Flow')">▶</button></article>
-        <article class="beat" style="--c1:#57d7ae;--c2:#276ea8"><div class="cover">N7</div><div><b>Neon Drive</b><p>Trap • 140 BPM</p></div><button class="play" onclick="playBeat(this,'Neon Drive')">▶</button></article>
-        <article class="beat" style="--c1:#f1c85b;--c2:#db5b69"><div class="cover">G7</div><div><b>Golden Smoke</b><p>Drill • 150 BPM</p></div><button class="play" onclick="playBeat(this,'Golden Smoke')">▶</button></article>
+        <article class="beat" style="--c1:#e7c879;--c2:#286541"><div class="cover">♫</div><div><b>Beat 140 BPM</b><p>D Minor • твой бит</p></div><button class="play" type="button" onclick="toggleBeat()">▶</button></article>
       </div>
     </section>
     <section class="view" id="textView">
@@ -125,12 +136,9 @@
       <div class="rymes"><button onclick="insertText('ночь — огонь')"><b>ночь — огонь</b><span>дополнить строку</span></button><button onclick="insertText('город — повод')"><b>город — повод</b><span>дополнить строку</span></button><button onclick="insertText('дым — ритм')"><b>дым — ритм</b><span>дополнить строку</span></button><button onclick="insertText('мечта — высота')"><b>мечта — высота</b><span>дополнить строку</span></button></div>
     </section>
     <section class="view" id="beatsView">
-      <div class="editor-head"><h2>Каталог битов</h2></div>
+      <div class="editor-head"><h2>Твой бит — 140 BPM</h2></div>
       <div class="beats">
-        <article class="beat" style="--c1:#ff8f70;--c2:#8d43c7"><div class="cover">MF</div><div><b>Midnight Flow</b><p>Dark • 92 BPM</p></div><button class="play" onclick="playBeat(this,'Midnight Flow')">▶</button></article>
-        <article class="beat" style="--c1:#57d7ae;--c2:#276ea8"><div class="cover">N7</div><div><b>Neon Drive</b><p>Trap • 140 BPM</p></div><button class="play" onclick="playBeat(this,'Neon Drive')">▶</button></article>
-        <article class="beat" style="--c1:#f1c85b;--c2:#db5b69"><div class="cover">G7</div><div><b>Golden Smoke</b><p>Drill • 150 BPM</p></div><button class="play" onclick="playBeat(this,'Golden Smoke')">▶</button></article>
-        <article class="beat" style="--c1:#83a7ff;--c2:#7548dc"><div class="cover">BV</div><div><b>Blue Velvet</b><p>Soul • 78 BPM</p></div><button class="play" onclick="playBeat(this,'Blue Velvet')">▶</button></article>
+        <article class="beat" style="--c1:#e7c879;--c2:#286541"><div class="cover">♫</div><div><b>140 BPM • D Minor</b><p>Собран из присланных дорожек</p></div><audio class="beat-audio" id="beatPlayer" controls preload="none" src="beats/beat-140-bpm-d-minor.wav">Браузер не поддерживает аудио.</audio></article>
       </div>
     </section>
     <section class="view" id="libraryView"><div class="editor-head"><h2>Моя библиотека</h2><button class="save" onclick="createDraft()">＋ Текст</button></div><div class="beats" id="draftList"></div></section>
@@ -153,16 +161,26 @@
     let drafts = [];
     let activeDraftId = null;
     let localAudioUrl = null;
+    let localAudioName = '';
+    let currentProvider = null;
+    const telegramApp = window.Telegram?.WebApp;
+    const telegramUser = telegramApp?.initDataUnsafe?.user;
+    const menuPlayer = document.getElementById('localPlayer');
+    const musicToggle = document.getElementById('musicToggle');
+    const beatPlayer = document.getElementById('beatPlayer');
 
     function setAuthMessage(text, error = true) { authMessage.textContent = text; authMessage.style.color = error ? '#ff9eae' : '#9de6bb'; }
     function showAuthStep(step) {
+      document.getElementById('authChoice').hidden = step !== 'choice';
       document.getElementById('authForm').hidden = step !== 'form';
       document.getElementById('codeForm').hidden = step !== 'code';
       document.getElementById('newPasswordForm').hidden = step !== 'password';
+      document.getElementById('backToAuthChoices').hidden = step === 'choice';
       authMessage.textContent = '';
     }
-    function showApp(user) {
+    function showApp(user, provider = 'email') {
       currentUser = user;
+      currentProvider = provider;
       document.body.classList.add('signed-in');
       const avatar = document.getElementById('signOut');
       avatar.textContent = (user.email || 'M').slice(0, 1).toUpperCase();
@@ -172,17 +190,42 @@
       lyrics.value = drafts.find(draft => draft.id === activeDraftId)?.content || '';
       updateCount();
     }
-    function showAuth() { currentUser = null; document.body.classList.remove('signed-in'); showAuthStep('form'); }
+    function showAuth() {
+      currentUser = null;
+      currentProvider = null;
+      menuPlayer.pause();
+      beatPlayer.pause();
+      document.body.classList.remove('signed-in');
+      showAuthStep('choice');
+    }
 
-    document.getElementById('switchMode').addEventListener('click', () => {
-      authMode = authMode === 'signup' ? 'login' : 'signup';
-      document.getElementById('authTitle').textContent = authMode === 'signup' ? 'Создать аккаунт' : 'Войти в аккаунт';
-      document.getElementById('authNote').textContent = authMode === 'signup' ? 'Подтверди почту по ссылке из письма или введи код, если он придёт, затем придумай пароль.' : 'Войди с почтой и паролем.';
-      document.getElementById('passwordFields').hidden = authMode !== 'login';
-      document.getElementById('authSubmit').textContent = authMode === 'signup' ? 'Отправить письмо' : 'Войти';
-      document.getElementById('switchText').textContent = authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?';
-      document.getElementById('switchMode').textContent = authMode === 'signup' ? 'Войти' : 'Создать аккаунт';
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('authTitle').textContent = mode === 'signup' ? 'Создать аккаунт' : 'Войти в аккаунт';
+      document.getElementById('authNote').textContent = mode === 'signup'
+        ? 'Подтверди почту по ссылке из письма или введи код, если он придёт, затем придумай пароль.'
+        : 'Войди с почтой и паролем.';
+      document.getElementById('passwordFields').hidden = mode !== 'login';
+      document.getElementById('authSubmit').textContent = mode === 'signup' ? 'Отправить письмо' : 'Войти';
+      document.getElementById('switchText').textContent = mode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?';
+      document.getElementById('switchMode').textContent = mode === 'signup' ? 'Войти' : 'Создать аккаунт';
       setAuthMessage('');
+    }
+
+    document.getElementById('emailLogin').addEventListener('click', () => {
+      setAuthMode('login');
+      showAuthStep('form');
+    });
+    document.getElementById('backToAuthChoices').addEventListener('click', () => showAuthStep('choice'));
+    document.getElementById('telegramLogin').addEventListener('click', () => {
+      if (!telegramUser) return setAuthMessage('Открой Mini App из Telegram, чтобы войти этим способом.');
+      showApp({
+        id: 'tg:' + String(telegramUser.id),
+        email: telegramUser.username ? '@' + telegramUser.username : telegramUser.first_name,
+      }, 'telegram');
+    });
+    document.getElementById('switchMode').addEventListener('click', () => {
+      setAuthMode(authMode === 'signup' ? 'login' : 'signup');
     });
 
     document.getElementById('authSubmit').addEventListener('click', async () => {
@@ -246,8 +289,8 @@
     });
 
     document.getElementById('signOut').addEventListener('click', async () => {
-      if (window.Telegram?.WebApp?.initDataUnsafe?.user) {
-        toast('Вход через Telegram сохраняется автоматически');
+      if (currentProvider === 'telegram') {
+        showAuth();
         return;
       }
       const { error } = await authClient.auth.signOut();
@@ -255,17 +298,12 @@
       showAuth();
     });
     document.getElementById('projectTitle').addEventListener('input', queueDraftSave);
-    const app = window.Telegram?.WebApp;
-    app?.ready();
-    app?.expand();
-    app?.setHeaderColor('#101711');
-    app?.setBackgroundColor('#0b100d');
-    const telegramUser = app?.initDataUnsafe?.user;
+    telegramApp?.ready();
+    telegramApp?.expand();
+    telegramApp?.setHeaderColor('#101711');
+    telegramApp?.setBackgroundColor('#0b100d');
     if (telegramUser) {
-      showApp({
-        id: 'tg:' + String(telegramUser.id),
-        email: telegramUser.username ? '@' + telegramUser.username : telegramUser.first_name,
-      });
+      showAuthStep('choice');
     } else {
       authClient.auth.getSession().then(({ data, error }) => {
         if (error) setAuthMessage('Не удалось проверить вход: ' + error.message);
@@ -279,21 +317,57 @@
     document.getElementById('musicFile').addEventListener('change', event => {
       const file = event.target.files?.[0];
       if (!file) return;
-      if (!file.type.startsWith('audio/')) {
+      if (file.type && !file.type.startsWith('audio/')) {
         event.target.value = '';
         return toast('Выбери аудиофайл');
       }
       if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
       localAudioUrl = URL.createObjectURL(file);
-      const player = document.getElementById('localPlayer');
-      player.src = localAudioUrl;
-      player.hidden = false;
-      document.getElementById('musicStatus').textContent = file.name + ' · только на этом устройстве';
-      player.load();
+      localAudioName = file.name;
+      menuPlayer.pause();
+      menuPlayer.src = localAudioUrl;
+      menuPlayer.loop = true;
+      musicToggle.disabled = false;
+      musicToggle.textContent = '▶ Включить музыку';
+      document.getElementById('musicStatus').textContent = file.name + ' · выключена, хранится только на этом устройстве';
+      menuPlayer.load();
     });
-    document.getElementById('localPlayer').addEventListener('error', () => {
+    musicToggle.addEventListener('click', async () => {
+      if (menuPlayer.paused) {
+        try { await menuPlayer.play(); }
+        catch (error) { toast('Не удалось включить музыку: ' + error.message); }
+      } else {
+        menuPlayer.pause();
+      }
+    });
+    menuPlayer.addEventListener('play', () => {
+      beatPlayer.pause();
+      musicToggle.textContent = '⏸ Выключить музыку';
+      document.getElementById('musicStatus').textContent = 'Музыка включена · нажми кнопку, чтобы выключить';
+    });
+    menuPlayer.addEventListener('pause', () => {
+      musicToggle.textContent = '▶ Включить музыку';
+      if (localAudioName) document.getElementById('musicStatus').textContent = localAudioName + ' · музыка выключена';
+    });
+    menuPlayer.addEventListener('error', () => {
       document.getElementById('musicStatus').textContent = 'Не удалось воспроизвести файл. Попробуй MP3, WAV или другой аудиоформат.';
+      musicToggle.disabled = true;
     });
+    beatPlayer.addEventListener('play', () => {
+      menuPlayer.pause();
+      document.querySelectorAll('.play').forEach(button => { button.classList.add('active'); button.textContent = 'Ⅱ'; });
+    });
+    beatPlayer.addEventListener('pause', () => {
+      document.querySelectorAll('.play').forEach(button => { button.classList.remove('active'); button.textContent = '▶'; });
+    });
+    beatPlayer.addEventListener('ended', () => {
+      document.querySelectorAll('.play').forEach(button => { button.classList.remove('active'); button.textContent = '▶'; });
+    });
+    async function toggleBeat() {
+      if (!beatPlayer.paused) return beatPlayer.pause();
+      try { await beatPlayer.play(); }
+      catch (error) { toast('Не удалось включить бит: ' + error.message); }
+    }
     function openView(id, nav) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(id).classList.add('active'); if (nav) { document.querySelectorAll('.nav').forEach(n => n.classList.remove('active')); nav.classList.add('active'); } window.scrollTo({ top:0, behavior:'smooth' }); }
     function updateCount() { if (!lyrics) return; const n = lyrics.value.trim() ? lyrics.value.trim().split(/\s+/).length : 0; document.getElementById('count').textContent = n + ' слов'; }
     function draftsKey() { return 'mirfaDrafts:' + currentUser.id; }
@@ -396,7 +470,6 @@
     }
     function insertText(text) { const start = lyrics.selectionStart, end = lyrics.selectionEnd; lyrics.setRangeText(text, start, end, 'end'); lyrics.dispatchEvent(new Event('input')); lyrics.focus(); }
     function toast(text) { const el = document.getElementById('toast'); el.textContent = text; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
-    function playBeat(button, name) { document.querySelectorAll('.play').forEach(b => { if (b !== button) b.classList.remove('active'); if (b !== button) b.textContent = '▶'; }); if (button.classList.toggle('active')) { button.textContent = 'Ⅱ'; toast('Воспроизводится: ' + name); } else { button.textContent = '▶'; toast('Пауза'); } }
     document.addEventListener('input', event => {
       if (event.target.id === 'lyrics' && currentUser) {
         updateCount();
