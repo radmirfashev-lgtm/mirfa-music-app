@@ -24,7 +24,7 @@
     .field-label { display:block;font-size:13px;color:#d9d9e3;margin:14px 0 6px }
     .auth-input { width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0d0e14;color:var(--text);font:inherit;outline:none }
     .auth-input:focus { border-color:var(--accent) }
-    .primary { width:100%;padding:13px;border:0;border-radius:12px;margin-top:16px;background:linear-gradient(100deg,#987cff,#7256ef);color:#fff;font:700 15px inherit;cursor:pointer }
+    .primary { width:100%;padding:13px;border:0;border-radius:12px;margin-top:16px;background:linear-gradient(100deg,#987cff,#7256ef);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer }
     .secondary { width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:transparent;color:#d8d2ff;font:inherit;cursor:pointer }
     .auth-switch { text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0 }
     .auth-switch button { background:none;border:0;color:#b9aaff;font:inherit;cursor:pointer }
@@ -48,8 +48,11 @@
     textarea { width:100%;height:390px;resize:none;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:16px;font:16px/1.7 Georgia,serif;outline:none } textarea:focus { border-color:var(--accent) }
     .stats { display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:8px 4px }
     .rymes { display:grid;grid-template-columns:repeat(2,1fr);gap:8px }.rymes button { border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--text);text-align:left }.rymes button b { display:block }.rymes button span { color:var(--muted);font-size:12px }
+    .draft-tools { display:flex;gap:8px;margin-bottom:10px }.draft-tools input { min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit }.draft-tools button,.draft-delete { border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:var(--card);color:var(--text) }
+    .draft-card { display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel) }.draft-open { min-width:0;text-align:left;border:0;background:none;color:var(--text);padding:0 }.draft-open b,.draft-open span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }.draft-open span { color:var(--muted);font-size:12px;margin-top:3px }
     .bottom { position:fixed;z-index:5;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);height:76px;padding:8px 8px 12px;border-top:1px solid var(--line);background:#0d0e14e8;backdrop-filter:blur(16px) }.nav { border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px }.nav i { font-style:normal;font-size:20px }.nav.active { color:#a995ff }
     .toast { position:fixed;z-index:10;left:50%;bottom:86px;transform:translate(-50%,20px);background:white;color:#111;border-radius:12px;padding:11px 16px;font-weight:700;opacity:0;transition:.25s;pointer-events:none }.toast.show { opacity:1;transform:translate(-50%,0) }
+    .creator { padding:18px 12px 10px;text-align:center;color:var(--muted);font-size:12px }.creator a { color:#b9aaff;text-decoration:none;font-weight:700 }
   </style>
 </head>
 <body>
@@ -103,6 +106,7 @@
     </section>
     <section class="view" id="textView">
       <div class="editor-head"><h2>Редактор текста</h2><button class="save" onclick="saveText()">Сохранить</button></div>
+      <div class="draft-tools"><input id="projectTitle" maxlength="60" aria-label="Название текста" placeholder="Название текста"><button type="button" onclick="createDraft()">＋ Новый</button></div>
       <textarea id="lyrics" spellcheck="true" placeholder="Напиши куплет…&#10;&#10;Я пришёл со словом…"></textarea>
       <div class="stats"><span id="count">0 слов</span><span id="saved">Автосохранение</span></div>
       <div class="section-title"><h2>Связать рифму</h2></div>
@@ -117,10 +121,11 @@
         <article class="beat" style="--c1:#83a7ff;--c2:#7548dc"><div class="cover">BV</div><div><b>Blue Velvet</b><p>Soul • 78 BPM</p></div><button class="play" onclick="playBeat(this,'Blue Velvet')">▶</button></article>
       </div>
     </section>
-    <section class="view" id="libraryView"><div class="editor-head"><h2>Моя библиотека</h2></div><div class="beats"><article class="beat"><div class="cover">TXT</div><div><b id="projectName">Мой текущий текст</b><p id="projectInfo">Сохранено на этом устройстве</p></div><button class="play" onclick="openView('textView')">›</button></article></div></section>
+    <section class="view" id="libraryView"><div class="editor-head"><h2>Моя библиотека</h2><button class="save" onclick="createDraft()">＋ Текст</button></div><div class="beats" id="draftList"></div></section>
   </div>
   <nav class="bottom"><button class="nav active" onclick="openView('homeView',this)"><i>⌂</i>Главная</button><button class="nav" onclick="openView('textView',this)"><i>✍</i>Тексты</button><button class="nav" onclick="openView('beatsView',this)"><i>♫</i>Биты</button><button class="nav" onclick="openView('libraryView',this)"><i>▣</i>Библиотека</button></nav>
   <div class="toast" id="toast">Сохранено</div>
+  <footer class="creator">Создатель: <a href="https://t.me/RADMIRFA" target="_blank" rel="noopener noreferrer">@RADMIRFA</a></footer>
 
   <script>
     const SUPABASE_URL = 'https://llkvnafpoylgtdqhgqhj.supabase.co';
@@ -133,6 +138,8 @@
     let currentUser = null;
     let lyrics;
     let timer;
+    let drafts = [];
+    let activeDraftId = null;
 
     function setAuthMessage(text, error = true) { authMessage.textContent = text; authMessage.style.color = error ? '#ff9eae' : '#9de6bb'; }
     function showAuthStep(step) {
@@ -147,8 +154,9 @@
       const avatar = document.getElementById('signOut');
       avatar.textContent = (user.email || 'M').slice(0, 1).toUpperCase();
       lyrics = document.getElementById('lyrics');
-      const saved = localStorage.getItem('mirfaLyrics:' + user.id) || '';
-      lyrics.value = saved;
+      loadDrafts(user.id);
+      document.getElementById('projectTitle').value = drafts.find(draft => draft.id === activeDraftId)?.title || '';
+      lyrics.value = drafts.find(draft => draft.id === activeDraftId)?.content || '';
       updateCount();
     }
     function showAuth() { currentUser = null; document.body.classList.remove('signed-in'); showAuthStep('form'); }
@@ -226,6 +234,7 @@
       if (error) return toast('Не удалось выйти: ' + error.message);
       showAuth();
     });
+    document.getElementById('projectTitle').addEventListener('input', queueDraftSave);
 
     authClient.auth.getSession().then(({ data, error }) => {
       if (error) setAuthMessage('Не удалось проверить вход: ' + error.message);
@@ -235,20 +244,112 @@
     const app = window.Telegram?.WebApp; app?.ready(); app?.expand(); app?.setHeaderColor('#090a0f'); app?.setBackgroundColor('#090a0f');
     function openView(id, nav) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(id).classList.add('active'); if (nav) { document.querySelectorAll('.nav').forEach(n => n.classList.remove('active')); nav.classList.add('active'); } window.scrollTo({ top:0, behavior:'smooth' }); }
     function updateCount() { if (!lyrics) return; const n = lyrics.value.trim() ? lyrics.value.trim().split(/\s+/).length : 0; document.getElementById('count').textContent = n + ' слов'; }
-    function saveText() { if (!currentUser) return; localStorage.setItem('mirfaLyrics:' + currentUser.id, lyrics.value); toast('Текст сохранён на этом устройстве'); }
+    function draftsKey() { return 'mirfaDrafts:' + currentUser.id; }
+    function loadDrafts(userId) {
+      const key = 'mirfaDrafts:' + userId;
+      try { drafts = JSON.parse(localStorage.getItem(key) || '[]'); } catch { drafts = []; }
+      if (!Array.isArray(drafts)) drafts = [];
+      if (!drafts.length) {
+        const oldText = localStorage.getItem('mirfaLyrics:' + userId) || '';
+        drafts = [{ id: crypto.randomUUID(), title: 'Мой первый текст', content: oldText, updatedAt: Date.now() }];
+        saveDrafts();
+      }
+      activeDraftId = drafts[0].id;
+      renderDrafts();
+    }
+    function saveDrafts() {
+      if (!currentUser) return;
+      localStorage.setItem(draftsKey(), JSON.stringify(drafts));
+      renderDrafts();
+    }
+    function persistActiveDraft() {
+      const draft = drafts.find(item => item.id === activeDraftId);
+      if (!draft || !lyrics) return;
+      draft.title = document.getElementById('projectTitle').value.trim() || 'Без названия';
+      draft.content = lyrics.value;
+      draft.updatedAt = Date.now();
+      saveDrafts();
+    }
+    function queueDraftSave() {
+      if (!currentUser) return;
+      document.getElementById('saved').textContent = 'Сохранение…';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        persistActiveDraft();
+        document.getElementById('saved').textContent = 'Сохранено на этом устройстве';
+      }, 500);
+    }
+    function saveText() { persistActiveDraft(); toast('Текст сохранён на этом устройстве'); }
+    function createDraft() {
+      if (!currentUser) return;
+      persistActiveDraft();
+      const draft = { id: crypto.randomUUID(), title: 'Новый текст', content: '', updatedAt: Date.now() };
+      drafts.unshift(draft);
+      activeDraftId = draft.id;
+      document.getElementById('projectTitle').value = draft.title;
+      lyrics.value = '';
+      updateCount();
+      saveDrafts();
+      document.getElementById('saved').textContent = 'Новый черновик';
+      openView('textView');
+    }
+    function openDraft(id) {
+      persistActiveDraft();
+      const draft = drafts.find(item => item.id === id);
+      if (!draft) return;
+      activeDraftId = id;
+      document.getElementById('projectTitle').value = draft.title;
+      lyrics.value = draft.content;
+      updateCount();
+      openView('textView');
+    }
+    function deleteDraft(id) {
+      if (drafts.length < 2) return toast('Оставь хотя бы один текст');
+      drafts = drafts.filter(item => item.id !== id);
+      if (activeDraftId === id) {
+        activeDraftId = drafts[0].id;
+        document.getElementById('projectTitle').value = drafts[0].title;
+        lyrics.value = drafts[0].content;
+        updateCount();
+      }
+      saveDrafts();
+      toast('Текст удалён');
+    }
+    function renderDrafts() {
+      const list = document.getElementById('draftList');
+      if (!list) return;
+      list.replaceChildren();
+      for (const draft of drafts) {
+        const card = document.createElement('article');
+        card.className = 'draft-card';
+        const open = document.createElement('button');
+        open.className = 'draft-open';
+        open.type = 'button';
+        const title = document.createElement('b');
+        title.textContent = draft.title || 'Без названия';
+        const detail = document.createElement('span');
+        const content = typeof draft.content === 'string' ? draft.content : '';
+        const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
+        detail.textContent = `${wordCount} слов · ${new Date(draft.updatedAt).toLocaleDateString()}`;
+        open.append(title, detail);
+        open.addEventListener('click', () => openDraft(draft.id));
+        const remove = document.createElement('button');
+        remove.className = 'draft-delete';
+        remove.type = 'button';
+        remove.textContent = 'Удалить';
+        remove.addEventListener('click', () => deleteDraft(draft.id));
+        card.append(open, remove);
+        list.append(card);
+      }
+    }
     function insertText(text) { const start = lyrics.selectionStart, end = lyrics.selectionEnd; lyrics.setRangeText(text, start, end, 'end'); lyrics.dispatchEvent(new Event('input')); lyrics.focus(); }
     function toast(text) { const el = document.getElementById('toast'); el.textContent = text; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
     function playBeat(button, name) { document.querySelectorAll('.play').forEach(b => { if (b !== button) b.classList.remove('active'); if (b !== button) b.textContent = '▶'; }); if (button.classList.toggle('active')) { button.textContent = 'Ⅱ'; toast('Воспроизводится: ' + name); } else { button.textContent = '▶'; toast('Пауза'); } }
     document.addEventListener('input', event => {
-      if (event.target.id !== 'lyrics' || !currentUser) return;
-      updateCount();
-      document.getElementById('saved').textContent = 'Сохранение…';
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        localStorage.setItem('mirfaLyrics:' + currentUser.id, lyrics.value);
-        document.getElementById('saved').textContent = 'Сохранено на этом устройстве';
-        document.getElementById('projectInfo').textContent = 'Автосохранение • ' + new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-      }, 600);
+      if (event.target.id === 'lyrics' && currentUser) {
+        updateCount();
+        queueDraftSave();
+      }
     });
   </script>
 </body>
