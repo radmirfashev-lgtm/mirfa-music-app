@@ -1,0 +1,42 @@
+import "dotenv/config";
+import { Bot, InlineKeyboard } from "grammy";
+
+if (!process.env.BOT_TOKEN) {
+  throw new Error("Не найден BOT_TOKEN в файле .env");
+}
+
+const bot = new Bot(process.env.BOT_TOKEN);
+
+const menu = new InlineKeyboard()
+  .text("✍️ Тексты", "texts")
+  .text("🎧 Биты", "beats");
+
+bot.command("start", async (ctx) => {
+  await ctx.reply("Привет! Я Mirfa Music. Выбери раздел:", {
+    reply_markup: menu,
+  });
+});
+
+bot.command("help", (ctx) =>
+  ctx.reply("Нажми /start, чтобы открыть меню.")
+);
+
+bot.callbackQuery("texts", async (ctx) => {
+  await ctx.answerCallbackQuery();
+  await ctx.reply("Раздел «Тексты» — скоро добавим создание и сохранение текстов.");
+});
+
+bot.callbackQuery("beats", async (ctx) => {
+  await ctx.answerCallbackQuery();
+  await ctx.reply("Раздел «Биты» — скоро добавим каталог и прослушивание.");
+});
+
+bot.on("message:text", (ctx) =>
+  ctx.reply("Нажми /start, чтобы открыть меню.")
+);
+
+bot.catch((error) => console.error("Ошибка бота:", error));
+
+bot.start({
+  onStart: () => console.log("Mirfa Music запущен"),
+});
