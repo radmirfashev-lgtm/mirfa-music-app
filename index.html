@@ -222,7 +222,10 @@
       if (password !== confirmation) return setAuthMessage('Пароли не совпадают.');
       const button = document.getElementById('savePassword'); button.disabled = true;
       try {
-        const { data, error } = await authClient.auth.updateUser({ password });
+        const { data, error } = await authClient.auth.updateUser({
+          password,
+          data: { mirfa_password_set: true },
+        });
         if (error) throw error;
         showApp(data.user);
       } catch (error) { setAuthMessage(error.message || 'Не удалось сохранить пароль.'); }
@@ -238,7 +241,11 @@
 
     authClient.auth.getSession().then(({ data, error }) => {
       if (error) setAuthMessage('Не удалось проверить вход: ' + error.message);
-      else if (data.session) showApp(data.session.user);
+      else if (data.session && data.session.user.user_metadata?.mirfa_password_set) {
+        showApp(data.session.user);
+      } else if (data.session) {
+        showAuthStep('password');
+      }
     });
 
     const app = window.Telegram?.WebApp; app?.ready(); app?.expand(); app?.setHeaderColor('#090a0f'); app?.setBackgroundColor('#090a0f');
