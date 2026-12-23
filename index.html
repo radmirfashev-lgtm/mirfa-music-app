@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirfa Music</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { margin: 0; padding: 24px; font: 17px Arial, sans-serif; background: #111; color: white; }
+    button, textarea { box-sizing: border-box; width: 100%; margin-top: 12px; padding: 16px; border: 0; border-radius: 12px; font: inherit; }
+    button { background: #8065e8; color: white; }
+    textarea { min-height: 180px; background: #252525; color: white; }
+    #editor, #beats { display: none; }
+  </style>
+</head>
+<body>
+  <main id="home">
+    <h1>Mirfa Music</h1>
+    <p>Твоя рэп-студия в Telegram</p>
+    <button onclick="show('editor')">✍️ Тексты</button>
+    <button onclick="show('beats')">🎧 Биты</button>
+  </main>
+
+  <section id="editor">
+    <h2>Мой текст</h2>
+    <textarea id="lyrics" placeholder="Запиши сюда свои строки..."></textarea>
+    <button onclick="saveLyrics()">Сохранить текст</button>
+    <button onclick="show('home')">Назад</button>
+  </section>
+
+  <section id="beats">
+    <h2>Биты</h2>
+    <p>Каталог битов добавим позже.</p>
+    <button onclick="show('home')">Назад</button>
+  </section>
+
+  <script>
+    const app = window.Telegram?.WebApp;
+    app?.ready();
+    app?.expand();
+
+    const lyrics = document.getElementById("lyrics");
+    lyrics.value = localStorage.getItem("mirfaLyrics") || "";
+
+    function show(section) {
+      for (const id of ["home", "editor", "beats"]) {
+        document.getElementById(id).style.display =
+          id === section ? "block" : "none";
+      }
+    }
+
+    function saveLyrics() {
+      localStorage.setItem("mirfaLyrics", lyrics.value);
+      alert("Текст сохранён на этом устройстве");
+    }
+  </script>
+</body>
+</html>
