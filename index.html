@@ -233,22 +233,36 @@
     });
 
     document.getElementById('signOut').addEventListener('click', async () => {
+      if (window.Telegram?.WebApp?.initDataUnsafe?.user) {
+        toast('Вход через Telegram сохраняется автоматически');
+        return;
+      }
       const { error } = await authClient.auth.signOut();
       if (error) return toast('Не удалось выйти: ' + error.message);
       showAuth();
     });
     document.getElementById('projectTitle').addEventListener('input', queueDraftSave);
-
-    authClient.auth.getSession().then(({ data, error }) => {
-      if (error) setAuthMessage('Не удалось проверить вход: ' + error.message);
-      else if (data.session && data.session.user.user_metadata?.mirfa_password_set) {
-        showApp(data.session.user);
-      } else if (data.session) {
-        showAuthStep('password');
-      }
-    });
-
-    const app = window.Telegram?.WebApp; app?.ready(); app?.expand(); app?.setHeaderColor('#090a0f'); app?.setBackgroundColor('#090a0f');
+    const app = window.Telegram?.WebApp;
+    app?.ready();
+    app?.expand();
+    app?.setHeaderColor('#090a0f');
+    app?.setBackgroundColor('#090a0f');
+    const telegramUser = app?.initDataUnsafe?.user;
+    if (telegramUser) {
+      showApp({
+        id: 'tg:' + String(telegramUser.id),
+        email: telegramUser.username ? '@' + telegramUser.username : telegramUser.first_name,
+      });
+    } else {
+      authClient.auth.getSession().then(({ data, error }) => {
+        if (error) setAuthMessage('Не удалось проверить вход: ' + error.message);
+        else if (data.session && data.session.user.user_metadata?.mirfa_password_set) {
+          showApp(data.session.user);
+        } else if (data.session) {
+          showAuthStep('password');
+        }
+      });
+    }
     function openView(id, nav) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(id).classList.add('active'); if (nav) { document.querySelectorAll('.nav').forEach(n => n.classList.remove('active')); nav.classList.add('active'); } window.scrollTo({ top:0, behavior:'smooth' }); }
     function updateCount() { if (!lyrics) return; const n = lyrics.value.trim() ? lyrics.value.trim().split(/\s+/).length : 0; document.getElementById('count').textContent = n + ' слов'; }
     function draftsKey() { return 'mirfaDrafts:' + currentUser.id; }
