@@ -3,19 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#090a0f">
   <title>Mirfa Music</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root { --bg:#090a0f; --panel:#14151d; --card:#1b1d27; --text:#f7f7fb; --muted:#9ea1b3; --accent:#8d72ff; --pink:#ff5b9d; --line:#292b38 }
+    :root { --bg:#090a0f; --panel:#14151d; --card:#1b1d27; --text:#f7f7fb; --muted:#9ea1b3; --accent:#8d72ff; --line:#292b38 }
     * { box-sizing:border-box }
     body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(circle at top right,#241b48 0,transparent 32%),var(--bg); font:15px/1.45 Inter,system-ui,-apple-system,sans-serif }
+    .app,.bottom { display:none }
+    body.signed-in .app { display:block }
+    body.signed-in .bottom { display:grid }
+    #authGate { min-height:100vh; display:grid; place-items:center; padding:24px 18px }
+    body.signed-in #authGate { display:none }
+    .auth-card { width:min(100%,420px); padding:25px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(160deg,#191a25,#11121a); box-shadow:0 24px 80px #0008 }
+    .auth-brand { display:flex; align-items:center; gap:12px; margin-bottom:24px }
+    .logo { width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#8d72ff,#5a43dd);box-shadow:0 8px 30px #765cff55 }
+    .auth-brand h1 { font-size:19px;margin:0 }.auth-brand p { color:var(--muted);font-size:12px;margin:2px 0 0 }
+    .auth-card h2 { font-size:22px;margin:0 0 6px }.auth-note { color:var(--muted);font-size:13px;margin:0 0 18px }
+    .field-label { display:block;font-size:13px;color:#d9d9e3;margin:14px 0 6px }
+    .auth-input { width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0d0e14;color:var(--text);font:inherit;outline:none }
+    .auth-input:focus { border-color:var(--accent) }
+    .primary { width:100%;padding:13px;border:0;border-radius:12px;margin-top:16px;background:linear-gradient(100deg,#987cff,#7256ef);color:#fff;font:700 15px inherit;cursor:pointer }
+    .secondary { width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:transparent;color:#d8d2ff;font:inherit;cursor:pointer }
+    .auth-switch { text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0 }
+    .auth-switch button { background:none;border:0;color:#b9aaff;font:inherit;cursor:pointer }
+    #authMessage { min-height:20px;margin-top:12px;color:#ff9eae;font-size:13px }
     .app { min-height:100vh; padding:18px 16px 92px }
     .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px }
     .brand { display:flex; align-items:center; gap:10px }
-    .logo { width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--accent),#5a43dd);box-shadow:0 8px 30px #765cff55 }
-    h1,h2,h3,p { margin:0 }
-    .brand h1 { font-size:18px }.brand p { color:var(--muted);font-size:12px }
-    .avatar { width:38px;height:38px;border-radius:50%;border:1px solid #4f5264;background:linear-gradient(135deg,#ff6aa7,#5b64f1);display:grid;place-items:center;font-weight:800 }
+    .brand h1 { font-size:18px;margin:0 }.brand p { color:var(--muted);font-size:12px;margin:0 }
+    .avatar { width:38px;height:38px;border-radius:50%;border:1px solid #4f5264;background:linear-gradient(135deg,#ff6aa7,#5b64f1);display:grid;place-items:center;font-weight:800;color:white;cursor:pointer }
+    h2,h3,p { margin:0 }
     .hero { position:relative;overflow:hidden;padding:20px;border-radius:22px;background:linear-gradient(135deg,#7e64eb,#4e3aaa 68%,#322570);margin-bottom:16px }
     .hero:after { content:"";position:absolute;width:150px;height:150px;border:25px solid #ffffff12;border-radius:50%;right:-55px;bottom:-78px }
     .hero h2 { font-size:23px;max-width:230px }.hero p { color:#dfdafd;margin:6px 0 14px }
@@ -29,14 +48,49 @@
     textarea { width:100%;height:390px;resize:none;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:16px;font:16px/1.7 Georgia,serif;outline:none } textarea:focus { border-color:var(--accent) }
     .stats { display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:8px 4px }
     .rymes { display:grid;grid-template-columns:repeat(2,1fr);gap:8px }.rymes button { border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--text);text-align:left }.rymes button b { display:block }.rymes button span { color:var(--muted);font-size:12px }
-    .bottom { position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);height:76px;padding:8px 8px 12px;border-top:1px solid var(--line);background:#0d0e14e8;backdrop-filter:blur(16px) }.nav { border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px }.nav i { font-style:normal;font-size:20px }.nav.active { color:#a995ff }
+    .bottom { position:fixed;z-index:5;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);height:76px;padding:8px 8px 12px;border-top:1px solid var(--line);background:#0d0e14e8;backdrop-filter:blur(16px) }.nav { border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px }.nav i { font-style:normal;font-size:20px }.nav.active { color:#a995ff }
     .toast { position:fixed;z-index:10;left:50%;bottom:86px;transform:translate(-50%,20px);background:white;color:#111;border-radius:12px;padding:11px 16px;font-weight:700;opacity:0;transition:.25s;pointer-events:none }.toast.show { opacity:1;transform:translate(-50%,0) }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="top"><div class="brand"><div class="logo">M</div><div><h1>Mirfa Music</h1><p>Studio</p></div></div><div class="avatar">R</div></header>
+  <main id="authGate">
+    <section class="auth-card">
+      <header class="auth-brand"><div class="logo">M</div><div><h1>Mirfa Music</h1><p>Твоя рэп-студия</p></div></header>
+      <div id="authForm">
+        <h2 id="authTitle">Создать аккаунт</h2>
+        <p class="auth-note" id="authNote">Подтверди почту кодом, затем придумай пароль.</p>
+        <label class="field-label" for="authEmail">Электронная почта</label>
+        <input class="auth-input" id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+        <div id="passwordFields" hidden>
+          <label class="field-label" for="authPassword">Пароль</label>
+          <input class="auth-input" id="authPassword" type="password" autocomplete="current-password" placeholder="Не менее 8 символов">
+        </div>
+        <button class="primary" id="authSubmit" type="button">Отправить код на почту</button>
+        <p class="auth-switch"><span id="switchText">Уже есть аккаунт?</span> <button id="switchMode" type="button">Войти</button></p>
+      </div>
+      <div id="codeForm" hidden>
+        <h2>Проверь почту</h2>
+        <p class="auth-note">Введи одноразовый код из письма. Он подтверждает адрес.</p>
+        <label class="field-label" for="authCode">Код из письма</label>
+        <input class="auth-input" id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Код подтверждения">
+        <button class="primary" id="verifyCode" type="button">Подтвердить почту</button>
+        <button class="secondary" id="resendCode" type="button">Отправить код ещё раз</button>
+      </div>
+      <div id="newPasswordForm" hidden>
+        <h2>Придумай пароль</h2>
+        <p class="auth-note">Почта подтверждена. Пароль понадобится для следующих входов.</p>
+        <label class="field-label" for="newPassword">Новый пароль</label>
+        <input class="auth-input" id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Не менее 8 символов">
+        <label class="field-label" for="confirmPassword">Повтори пароль</label>
+        <input class="auth-input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Повтори пароль">
+        <button class="primary" id="savePassword" type="button">Сохранить пароль и открыть приложение</button>
+      </div>
+      <div id="authMessage" role="status" aria-live="polite"></div>
+    </section>
+  </main>
 
+  <div class="app">
+    <header class="top"><div class="brand"><div class="logo">M</div><div><h1>Mirfa Music</h1><p>Studio</p></div></div><button class="avatar" id="signOut" title="Выйти">R</button></header>
     <section class="view active" id="homeView">
       <div class="hero"><h2>Создай свой следующий хит</h2><p>Тексты, рифмы и биты в одном месте</p><button onclick="openView('textView')">Начать писать</button></div>
       <div class="quick"><button onclick="openView('textView')"><span class="icon">✍️</span><b>Тексты</b><span>Редактор и заметки</span></button><button onclick="openView('beatsView')"><span class="icon">🎧</span><b>Биты</b><span>Каталог треков</span></button></div>
@@ -47,15 +101,13 @@
         <article class="beat" style="--c1:#f1c85b;--c2:#db5b69"><div class="cover">G7</div><div><b>Golden Smoke</b><p>Drill • 150 BPM</p></div><button class="play" onclick="playBeat(this,'Golden Smoke')">▶</button></article>
       </div>
     </section>
-
     <section class="view" id="textView">
       <div class="editor-head"><h2>Редактор текста</h2><button class="save" onclick="saveText()">Сохранить</button></div>
-      <textarea id="lyrics" spellcheck="true" placeholder="Напиши куплет…\n\nЯ пришёл со словом…"></textarea>
+      <textarea id="lyrics" spellcheck="true" placeholder="Напиши куплет…&#10;&#10;Я пришёл со словом…"></textarea>
       <div class="stats"><span id="count">0 слов</span><span id="saved">Автосохранение</span></div>
       <div class="section-title"><h2>Связать рифму</h2></div>
       <div class="rymes"><button onclick="insertText('ночь — огонь')"><b>ночь — огонь</b><span>дополнить строку</span></button><button onclick="insertText('город — повод')"><b>город — повод</b><span>дополнить строку</span></button><button onclick="insertText('дым — ритм')"><b>дым — ритм</b><span>дополнить строку</span></button><button onclick="insertText('мечта — высота')"><b>мечта — высота</b><span>дополнить строку</span></button></div>
     </section>
-
     <section class="view" id="beatsView">
       <div class="editor-head"><h2>Каталог битов</h2></div>
       <div class="beats">
@@ -65,24 +117,139 @@
         <article class="beat" style="--c1:#83a7ff;--c2:#7548dc"><div class="cover">BV</div><div><b>Blue Velvet</b><p>Soul • 78 BPM</p></div><button class="play" onclick="playBeat(this,'Blue Velvet')">▶</button></article>
       </div>
     </section>
-
-    <section class="view" id="libraryView"><div class="editor-head"><h2>Моя библиотека</h2></div><div class="beats"><article class="beat"><div class="cover">TXT</div><div><b id="projectName">Мой текущий текст</b><p id="projectInfo">Сохранено локально</p></div><button class="play" onclick="openView('textView')">›</button></article></div></section>
+    <section class="view" id="libraryView"><div class="editor-head"><h2>Моя библиотека</h2></div><div class="beats"><article class="beat"><div class="cover">TXT</div><div><b id="projectName">Мой текущий текст</b><p id="projectInfo">Сохранено на этом устройстве</p></div><button class="play" onclick="openView('textView')">›</button></article></div></section>
   </div>
-
   <nav class="bottom"><button class="nav active" onclick="openView('homeView',this)"><i>⌂</i>Главная</button><button class="nav" onclick="openView('textView',this)"><i>✍</i>Тексты</button><button class="nav" onclick="openView('beatsView',this)"><i>♫</i>Биты</button><button class="nav" onclick="openView('libraryView',this)"><i>▣</i>Библиотека</button></nav>
   <div class="toast" id="toast">Сохранено</div>
 
   <script>
-    const app=window.Telegram?.WebApp; app?.ready(); app?.expand(); app?.setHeaderColor('#090a0f'); app?.setBackgroundColor('#090a0f');
-    const lyrics=document.getElementById('lyrics'); lyrics.value=localStorage.getItem('mirfaLyrics')||'';
+    const SUPABASE_URL = 'https://llkvnafpoylgtdqhgqhj.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WzFX_ELW1VZAupUx3m58HQ_yReT66sy';
+    const authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const authMessage = document.getElementById('authMessage');
+    const emailInput = document.getElementById('authEmail');
+    let authMode = 'signup';
+    let pendingEmail = '';
+    let currentUser = null;
+    let lyrics;
     let timer;
-    function openView(id,nav){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');if(nav){document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));nav.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'})}
-    function updateCount(){const n=lyrics.value.trim()?lyrics.value.trim().split(/\s+/).length:0;document.getElementById('count').textContent=n+' слов'}
-    lyrics.addEventListener('input',()=>{updateCount();document.getElementById('saved').textContent='Сохранение…';clearTimeout(timer);timer=setTimeout(()=>{localStorage.setItem('mirfaLyrics',lyrics.value);document.getElementById('saved').textContent='Сохранено';document.getElementById('projectInfo').textContent='Автосохранение • '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},600)});updateCount();
-    function saveText(){localStorage.setItem('mirfaLyrics',lyrics.value);toast('Текст сохранён')}
-    function insertText(text){const start=lyrics.selectionStart,end=lyrics.selectionEnd;lyrics.setRangeText(text,start,end,'end');lyrics.dispatchEvent(new Event('input'));lyrics.focus()}
-    function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
-    function playBeat(button,name){document.querySelectorAll('.play').forEach(b=>{if(b!==button)b.classList.remove('active');b.textContent='▶'});if(button.classList.toggle('active')){button.textContent='Ⅱ';toast('Воспроизводится: '+name)}else{button.textContent='▶';toast('Пауза')}}
+
+    function setAuthMessage(text, error = true) { authMessage.textContent = text; authMessage.style.color = error ? '#ff9eae' : '#9de6bb'; }
+    function showAuthStep(step) {
+      document.getElementById('authForm').hidden = step !== 'form';
+      document.getElementById('codeForm').hidden = step !== 'code';
+      document.getElementById('newPasswordForm').hidden = step !== 'password';
+      authMessage.textContent = '';
+    }
+    function showApp(user) {
+      currentUser = user;
+      document.body.classList.add('signed-in');
+      const avatar = document.getElementById('signOut');
+      avatar.textContent = (user.email || 'M').slice(0, 1).toUpperCase();
+      lyrics = document.getElementById('lyrics');
+      const saved = localStorage.getItem('mirfaLyrics:' + user.id) || '';
+      lyrics.value = saved;
+      updateCount();
+    }
+    function showAuth() { currentUser = null; document.body.classList.remove('signed-in'); showAuthStep('form'); }
+
+    document.getElementById('switchMode').addEventListener('click', () => {
+      authMode = authMode === 'signup' ? 'login' : 'signup';
+      document.getElementById('authTitle').textContent = authMode === 'signup' ? 'Создать аккаунт' : 'Войти в аккаунт';
+      document.getElementById('authNote').textContent = authMode === 'signup' ? 'Подтверди почту кодом, затем придумай пароль.' : 'Войди с почтой и паролем.';
+      document.getElementById('passwordFields').hidden = authMode !== 'login';
+      document.getElementById('authSubmit').textContent = authMode === 'signup' ? 'Отправить код на почту' : 'Войти';
+      document.getElementById('switchText').textContent = authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?';
+      document.getElementById('switchMode').textContent = authMode === 'signup' ? 'Войти' : 'Создать аккаунт';
+      setAuthMessage('');
+    });
+
+    document.getElementById('authSubmit').addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      if (!email) return setAuthMessage('Введи адрес электронной почты.');
+      const button = document.getElementById('authSubmit');
+      button.disabled = true;
+      try {
+        if (authMode === 'login') {
+          const password = document.getElementById('authPassword').value;
+          const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          showApp(data.user);
+          return;
+        }
+        pendingEmail = email;
+        const { error } = await authClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.href.split('#')[0] } });
+        if (error) throw error;
+        document.getElementById('authCode').dataset.email = email;
+        showAuthStep('code');
+        setAuthMessage('Код отправлен. Проверь входящие и папку «Спам».', false);
+      } catch (error) { setAuthMessage(error.message || 'Не удалось выполнить запрос. Попробуй ещё раз.'); }
+      finally { button.disabled = false; }
+    });
+
+    document.getElementById('verifyCode').addEventListener('click', async () => {
+      const token = document.getElementById('authCode').value.trim();
+      if (!token) return setAuthMessage('Введи код из письма.');
+      const button = document.getElementById('verifyCode'); button.disabled = true;
+      try {
+        const { error } = await authClient.auth.verifyOtp({ email: pendingEmail, token, type: 'email' });
+        if (error) throw error;
+        showAuthStep('password');
+      } catch (error) { setAuthMessage(error.message || 'Код не подошёл. Проверь его и попробуй снова.'); }
+      finally { button.disabled = false; }
+    });
+
+    document.getElementById('resendCode').addEventListener('click', async () => {
+      try {
+        const { error } = await authClient.auth.signInWithOtp({ email: pendingEmail, options: { shouldCreateUser: true, emailRedirectTo: location.href.split('#')[0] } });
+        if (error) throw error;
+        setAuthMessage('Новый код отправлен на почту.', false);
+      } catch (error) { setAuthMessage(error.message || 'Не удалось отправить код.'); }
+    });
+
+    document.getElementById('savePassword').addEventListener('click', async () => {
+      const password = document.getElementById('newPassword').value;
+      const confirmation = document.getElementById('confirmPassword').value;
+      if (password.length < 8) return setAuthMessage('Пароль должен содержать минимум 8 символов.');
+      if (password !== confirmation) return setAuthMessage('Пароли не совпадают.');
+      const button = document.getElementById('savePassword'); button.disabled = true;
+      try {
+        const { data, error } = await authClient.auth.updateUser({ password });
+        if (error) throw error;
+        showApp(data.user);
+      } catch (error) { setAuthMessage(error.message || 'Не удалось сохранить пароль.'); }
+      finally { button.disabled = false; }
+    });
+
+    document.getElementById('signOut').addEventListener('click', async () => {
+      const { error } = await authClient.auth.signOut();
+      if (error) return toast('Не удалось выйти: ' + error.message);
+      showAuth();
+    });
+
+    authClient.auth.getSession().then(({ data, error }) => {
+      if (error) setAuthMessage('Не удалось проверить вход: ' + error.message);
+      else if (data.session) showApp(data.session.user);
+    });
+
+    const app = window.Telegram?.WebApp; app?.ready(); app?.expand(); app?.setHeaderColor('#090a0f'); app?.setBackgroundColor('#090a0f');
+    function openView(id, nav) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(id).classList.add('active'); if (nav) { document.querySelectorAll('.nav').forEach(n => n.classList.remove('active')); nav.classList.add('active'); } window.scrollTo({ top:0, behavior:'smooth' }); }
+    function updateCount() { if (!lyrics) return; const n = lyrics.value.trim() ? lyrics.value.trim().split(/\s+/).length : 0; document.getElementById('count').textContent = n + ' слов'; }
+    function saveText() { if (!currentUser) return; localStorage.setItem('mirfaLyrics:' + currentUser.id, lyrics.value); toast('Текст сохранён на этом устройстве'); }
+    function insertText(text) { const start = lyrics.selectionStart, end = lyrics.selectionEnd; lyrics.setRangeText(text, start, end, 'end'); lyrics.dispatchEvent(new Event('input')); lyrics.focus(); }
+    function toast(text) { const el = document.getElementById('toast'); el.textContent = text; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
+    function playBeat(button, name) { document.querySelectorAll('.play').forEach(b => { if (b !== button) b.classList.remove('active'); if (b !== button) b.textContent = '▶'; }); if (button.classList.toggle('active')) { button.textContent = 'Ⅱ'; toast('Воспроизводится: ' + name); } else { button.textContent = '▶'; toast('Пауза'); } }
+    document.addEventListener('input', event => {
+      if (event.target.id !== 'lyrics' || !currentUser) return;
+      updateCount();
+      document.getElementById('saved').textContent = 'Сохранение…';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('mirfaLyrics:' + currentUser.id, lyrics.value);
+        document.getElementById('saved').textContent = 'Сохранено на этом устройстве';
+        document.getElementById('projectInfo').textContent = 'Автосохранение • ' + new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+      }, 600);
+    });
   </script>
 </body>
 </html>
