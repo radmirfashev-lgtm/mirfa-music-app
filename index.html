@@ -6,7 +6,7 @@
   <title>Mirfa Music</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    : :root { --bg:#090a0f; --panel:#14151d; --card:#1b1d27; --text:#f7f7fb; --muted:#9ea1b3; --accent:#8d72ff; --pink:#ff5b9d; --line:#292b38 }
+    :root { --bg:#090a0f; --panel:#14151d; --card:#1b1d27; --text:#f7f7fb; --muted:#9ea1b3; --accent:#8d72ff; --pink:#ff5b9d; --line:#292b38 }
     * { box-sizing:border-box }
     body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(circle at top right,#241b48 0,transparent 32%),var(--bg); font:15px/1.45 Inter,system-ui,-apple-system,sans-serif }
     .app { min-height:100vh; padding:18px 16px 92px }
@@ -75,7 +75,7 @@
   <script>
     const app=window.Telegram?.WebApp; app?.ready(); app?.expand(); app?.setHeaderColor('#090a0f'); app?.setBackgroundColor('#090a0f');
     const lyrics=document.getElementById('lyrics'); lyrics.value=localStorage.getItem('mirfaLyrics')||'';
-    let timer,audio;
+    let timer;
     function openView(id,nav){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');if(nav){document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));nav.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'})}
     function updateCount(){const n=lyrics.value.trim()?lyrics.value.trim().split(/\s+/).length:0;document.getElementById('count').textContent=n+' слов'}
     lyrics.addEventListener('input',()=>{updateCount();document.getElementById('saved').textContent='Сохранение…';clearTimeout(timer);timer=setTimeout(()=>{localStorage.setItem('mirfaLyrics',lyrics.value);document.getElementById('saved').textContent='Сохранено';document.getElementById('projectInfo').textContent='Автосохранение • '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},600)});updateCount();
